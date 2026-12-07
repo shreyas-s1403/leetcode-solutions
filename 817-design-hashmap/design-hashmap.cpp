@@ -1,40 +1,20 @@
 class MyHashMap {
 public:
-    vector<pair<int,int>>mymap;
+    int mymap[10000000];
     MyHashMap() {
-        
+        fill(mymap,mymap+1000001,-1);
     }
     
     void put(int key, int value) {
-        for (auto &p:mymap){
-            if (p.first==key){
-                p.second=value;
-                return;
-            }
-        }
-        mymap.push_back({key,value});
+        mymap[key]=value;
     }
     
     int get(int key) {
-        bool found=false;
-        for (auto p:mymap){
-            if (p.first==key){
-                return p.second;
-                found=true;
-                break;
-            }
-        }
-        if (!found) return -1;
-        return -1;
+        return mymap[key];
     }
     
     void remove(int key) {
-        for (auto it=mymap.begin();it!=mymap.end();it++){
-            if (it->first==key){
-                mymap.erase(it);
-                break;
-            }
-        }
+        mymap[key]=-1;
     }
 };
 
